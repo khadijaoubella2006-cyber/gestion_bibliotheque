@@ -10,15 +10,15 @@ class LivreController extends Controller
 {
     public function index()
     {
-        $livres = Livre::select('id', 'titre', 'auteur', 'prix', 'quantite')->get();
+        $livres = Livre::all();
         return response()->json($livres, 200);
     }
 
     public function show($id)
     {
-        $livre = Livre::select('id', 'titre', 'auteur', 'prix', 'quantite')->find($id);
+        $livre = Livre::find($id);
         if (!$livre) {
-            return response()->json(['message' => 'Livre non trouvé'], 404);
+            return response()->json(['message' => 'Livre introuvable'], 404);
         }
         return response()->json($livre, 200);
     }
@@ -26,14 +26,60 @@ class LivreController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'titre' => 'required|string|min:1',
-            'auteur' => 'required|string|min:1',
+            'titre' => 'required|string|max:255',
+            'auteur' => 'required|string|max:255',
             'prix' => 'required|numeric|min:0',
             'quantite' => 'required|integer|min:0',
         ]);
 
         $livre = Livre::create($validated);
+        return response()->json($livre, 201);
+    }
 
-        return response()->json($livre->only(['id', 'titre', 'auteur', 'prix', 'quantite']), 201);
+    public function update(Request $request, $id)
+    {
+        $livre = Livre::find($id);
+        if (!$livre) {
+            return response()->json(['message' => 'Livre introuvable'], 404);
+        }
+
+        $validated = $request->validate([
+            'titre' => 'required|string|max:255',
+            'auteur' => 'required|string|max:255',
+            'prix' => 'required|numeric|min:0',
+            'quantite' => 'required|integer|min:0',
+        ]);
+
+        $livre->update($validated);
+        return response()->json($livre, 200);
+    }
+
+    public function partialUpdate(Request $request, $id)
+    {
+        $livre = Livre::find($id);
+        if (!$livre) {
+            return response()->json(['message' => 'Livre introuvable'], 404);
+        }
+
+        $validated = $request->validate([
+            'titre' => 'sometimes|string|max:255',
+            'auteur' => 'sometimes|string|max:255',
+            'prix' => 'sometimes|numeric|min:0',
+            'quantite' => 'sometimes|integer|min:0',
+        ]);
+
+        $livre->update($validated);
+        return response()->json($livre, 200);
+    }
+
+    public function destroy($id)
+    {
+        $livre = Livre::find($id);
+        if (!$livre) {
+            return response()->json(['message' => 'Livre introuvable'], 404);
+        }
+
+        $livre->delete();
+        return response()->json(['message' => 'Livre supprimé'], 200);
     }
 }
