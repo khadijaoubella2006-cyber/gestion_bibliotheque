@@ -1,0 +1,82 @@
+body {
+background: linear-gradient(135deg, #eef2ff 0%, #fdf2f8 100%) !important;
+font-family: 'Segoe UI', Tahoma, sans-serif !important;
+min-height: 100vh;
+}
+h1 {
+font-weight: 800 !important;
+color: #1e293b !important;
+letter-spacing: 1px;
+}
+h1::after {
+content: "";
+display: block;
+width: 300px;
+height: 4px;
+background: #4f46e5;
+margin: 12px auto 0;
+border-radius: 10px;
+}
+.card {
+border: none !important;
+border-radius: 16px !important;
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08) !important;
+overflow: hidden;
+}
+.card-body {
+padding: 25px;
+}
+.form-control {
+border-radius: 10px !important;
+padding: 10px 14px !important;
+border: 1.5px solid #e2e8f0 !important;
+}
+.form-control:focus {
+border-color: #4f46e5 !important;
+box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12) !important;
+}
+.btn-primary {
+background: #4f46e5 !important;
+border: none !important;
+border-radius: 10px !important;
+padding: 10px 22px !important;
+font-weight: 600 !important;
+}
+.btn-primary:hover {
+background: #4338ca !important;
+transform: translateY(-1px);
+}
+.btn-secondary {
+border-radius: 10px !important;
+padding: 10px 22px !important;
+}
+.btn-warning {
+background: #f59e0b !important;
+border: none !important;
+color: white !important;
+border-radius: 8px !important;
+font-weight: 600 !important;
+}
+.btn-danger {
+border-radius: 8px !important;
+font-weight: 600 !important;
+}
+.table {
+vertical-align: middle;
+}
+.table thead th {
+background: #1e293b !important;
+color: white !important;
+border: none !important;
+padding: 14px !important;
+}
+.table tbody tr:hover {
+background: #f1f5ff !important;
+}
+.table tbody td {
+padding: 12px !important;
+}
+.alert {
+border-radius: 12px !important;
+font-weight: 600 !important;
+}
